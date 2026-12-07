@@ -2,6 +2,7 @@
 #include <QFileDialog>
 #include <QErrorMessage>
 #include <QCborMap>
+#include <QJsonObject>
 #include <QCoreApplication>
 #include <QFile>
 

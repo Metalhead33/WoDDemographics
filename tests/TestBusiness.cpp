@@ -126,9 +126,11 @@ TEST_CASE("JobDemand splits a matching pop", "[business][jobdemand]")
 	REQUIRE(demand.getJobOpenings() == 5);
 
 	// Once the openings are exhausted nothing more is split off.
+	demand.setJobOpenings(0);
 	Pop none = demand.splitPopIfReqsAreMet(pop, 5);
 	REQUIRE(none.getOccupation().isNull());
 	REQUIRE(pop.getQuantity() == 95);
+	REQUIRE(demand.getJobOpenings() == 0);
 }
 
 TEST_CASE("JobDemand round-trips through JSON", "[business][jobdemand]")
