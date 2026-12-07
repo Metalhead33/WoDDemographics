@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "config": {
+    "seed": 20240601,
+    "maxIterations": 1,
+    "occupationDependentNeeds": false
+  },
+  "needs": [
+    {
+      "needId": 1,
+      "name": "Food",
+      "partitionBy": "none",
+      "serviceOccupationID": 3,
+      "capacityPerWorker": 1000.0,
+      "perCapitaDemand": 1.0,
+      "providerProfiles": [
+        {}
+      ],
+      "matrix": {
+        "rows": []
+      },
+      "occupationMultipliers": {}
+    },
+    {
+      "needId": 2,
+      "name": "Religion",
+      "partitionBy": "religion",
+      "serviceOccupationID": 12,
+      "capacityPerWorker": 500.0,
+      "perCapitaDemand": 0.5,
+      "providerProfiles": [
+        {
+          "religionId": 1
+        },
+        {
+          "religionId": 3
+        },
+        {
+          "religionId": 5
+        },
+        {
+          "religionId": 13
+        },
+        {
+          "religionId": 28
+        }
+      ],
+      "matrix": {
+        "rows": [
+          {
+            "client": 1,
+            "weights": [
+              1000000,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "client": 3,
+            "weights": [
+              0,
+              1000000,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "client": 5,
+            "weights": [
+              0,
+              0,
+              1000000,
+              0,
+              0
+            ]
+          },
+          {
+            "client": 13,
+            "weights": [
+              0,
+              0,
+              0,
+              1000000,
+              0
+            ]
+          },
+          {
+            "client": 28,
+            "weights": [
+              0,
+              0,
+              0,
+              0,
+              1000000
+            ]
+          }
+        ]
+      },
+      "occupationMultipliers": {}
+    },
+    {
+      "needId": 3,
+      "name": "Services",
+      "partitionBy": "race",
+      "serviceOccupationID": 8,
+      "capacityPerWorker": 100.0,
+      "perCapitaDemand": 0.05,
+      "providerProfiles": [
+        {
+          "raceId": 6
+        },
+        {
+          "raceId": 2
+        },
+        {
+          "raceId": 3
+        },
+        {
+          "raceId": 7
+        },
+        {
+          "raceId": 11
+        }
+      ],
+      "matrix": {
+        "rows": [
+          {
+            "client": 6,
+            "weights": [
+              2000000,
+              1500000,
+              1500000,
+              500000,
+              500000
+            ]
+          },
+          {
+            "client": 2,
+            "weights": [
+              500000,
+              2000000,
+              1500000,
+              200000,
+              300000
+            ]
+          },
+          {
+            "client": 3,
+            "weights": [
+              500000,
+              1500000,
+              2000000,
+              200000,
+              300000
+            ]
+          },
+          {
+            "client": 7,
+            "weights": [
+              500000,
+              1000000,
+              1000000,
+              2000000,
+              300000
+            ]
+          },
+          {
+            "client": 11,
+            "weights": [
+              500000,
+              500000,
+              500000,
+              200000,
+              2000000
+            ]
+          }
+        ]
+      },
+      "occupationMultipliers": {}
+    }
+  ],
+  "rules": [
+    {
+      "ruleId": 1,
+      "scope": {
+        "type": "global",
+        "id": 0
+      },
+      "occupationID": 14,
+      "hard": {
+        "races": [
+          6
+        ],
+        "religions": [
+          3
+        ],
+        "ageGroups": [],
+        "gender": "both"
+      },
+      "soft": {
+        "race": {},
+        "religion": {},
+        "ageGroup": {},
+        "male": 1000000,
+        "female": 1000000
+      }
+    },
+    {
+      "ruleId": 2,
+      "scope": {
+        "type": "region",
+        "id": 11
+      },
+      "occupationID": 14,
+      "hard": {
+        "races": [
+          11
+        ],
+        "religions": [
+          13
+        ],
+        "ageGroups": [],
+        "gender": "both"
+      },
+      "soft": {
+        "race": {},
+        "religion": {},
+        "ageGroup": {},
+        "male": 1000000,
+        "female": 1000000
+      }
+    },
+    {
+      "ruleId": 3,
+      "scope": {
+        "type": "region",
+        "id": 12
+      },
+      "occupationID": 14,
+      "hard": {
+        "races": [
+          11
+        ],
+        "religions": [
+          13
+        ],
+        "ageGroups": [],
+        "gender": "both"
+      },
+      "soft": {
+        "race": {},
+        "religion": {},
+        "ageGroup": {},
+        "male": 1000000,
+        "female": 1000000
+      }
+    },
+    {
+      "ruleId": 4,
+      "scope": {
+        "type": "global",
+        "id": 0
+      },
+      "occupationID": 6,
+      "hard": {
+        "races": [],
+        "religions": [],
+        "ageGroups": [],
+        "gender": "both"
+      },
+      "soft": {
+        "race": {
+          "11": 3000000,
+          "1": 100000,
+          "2": 100000,
+          "3": 100000,
+          "5": 100000
+        },
+        "religion": {},
+        "ageGroup": {},
+        "male": 1000000,
+        "female": 1000000
+      }
+    }
+  ],
+  "businesses": [
+    {
+      "businessId": 1,
+      "name": "Farms",
+      "areaId": 0,
+      "location": "anywhere",
+      "supportValue": 1,
+      "offers": [
+        {
+          "offerId": 1,
+          "areaId": 0,
+          "occupationID": 3,
+          "source": "needDriven",
+          "fixedCount": 0,
+          "needTypeId": 1,
+          "partitionValue": 0,
+          "providerProfile": {}
+        }
+      ]
+    },
+    {
+      "businessId": 2,
+      "name": "Temples",
+      "areaId": 0,
+      "location": "anywhere",
+      "supportValue": 1,
+      "offers": [
+        {
+          "offerId": 1,
+          "areaId": 0,
+          "occupationID": 12,
+          "source": "needDriven",
+          "fixedCount": 0,
+          "needTypeId": 2,
+          "partitionValue": 1,
+          "providerProfile": {}
+        },
+        {
+          "offerId": 2,
+          "areaId": 0,
+          "occupationID": 12,
+          "source": "needDriven",
+          "fixedCount": 0,
+          "needTypeId": 2,
+          "partitionValue": 3,
+          "providerProfile": {}
+        },
+        {
+          "offerId": 3,
+          "areaId": 0,
+          "occupationID": 12,
+          "source": "needDriven",
+          "fixedCount": 0,
+          "needTypeId": 2,
+          "partitionValue": 5,
+          "providerProfile": {}
+        },
+        {
+          "offerId": 4,
+          "areaId": 0,
+          "occupationID": 12,
+          "source": "needDriven",
+          "fixedCount": 0,
+          "needTypeId": 2,
+          "partitionValue": 13,
+          "providerProfile": {}
+        },
+        {
+          "offerId": 5,
+          "areaId": 0,
+          "occupationID": 12,
+          "source": "needDriven",
+          "fixedCount": 0,
+          "needTypeId": 2,
+          "partitionValue": 28,
+          "providerProfile": {}
+        }
+      ]
+    },
+    {
+      "businessId": 3,
+      "name": "Service sector",
+      "areaId": 0,
+      "location": "anywhere",
+      "supportValue": 1,
+      "offers": [
+        {
+          "offerId": 1,
+          "areaId": 0,
+          "occupationID": 8,
+          "source": "needDriven",
+          "fixedCount": 0,
+          "needTypeId": 3,
+          "partitionValue": 0,
+          "providerProfile": {}
+        }
+      ]
+    },
+    {
+      "businessId": 10,
+      "name": "Mines of Inner Etrand",
+      "areaId": 12,
+      "location": "rural",
+      "supportValue": 1,
+      "offers": [
+        {
+          "offerId": 1,
+          "areaId": 0,
+          "occupationID": 6,
+          "source": "fixed",
+          "fixedCount": 100000,
+          "needTypeId": 0,
+          "partitionValue": 0,
+          "providerProfile": {}
+        }
+      ]
+    },
+    {
+      "businessId": 11,
+      "name": "Noble court of Inner Etrand",
+      "areaId": 12,
+      "location": "rural",
+      "supportValue": 1,
+      "offers": [
+        {
+          "offerId": 1,
+          "areaId": 0,
+          "occupationID": 14,
+          "source": "fixed",
+          "fixedCount": 1000,
+          "needTypeId": 0,
+          "partitionValue": 0,
+          "providerProfile": {}
+        }
+      ]
+    },
+    {
+      "businessId": 12,
+      "name": "Noble court of Northern Etrancoast",
+      "areaId": 13,
+      "location": "rural",
+      "supportValue": 1,
+      "offers": [
+        {
+          "offerId": 1,
+          "areaId": 0,
+          "occupationID": 14,
+          "source": "fixed",
+          "fixedCount": 500,
+          "needTypeId": 0,
+          "partitionValue": 0,
+          "providerProfile": {}
+        }
+      ]
+    },
+    {
+      "businessId": 13,
+      "name": "Noble court of Southern Etrand",
+      "areaId": 8,
+      "location": "rural",
+      "supportValue": 1,
+      "offers": [
+        {
+          "offerId": 1,
+          "areaId": 0,
+          "occupationID": 14,
+          "source": "fixed",
+          "fixedCount": 100,
+          "needTypeId": 0,
+          "partitionValue": 0,
+          "providerProfile": {}
+        }
+      ]
+    }
+  ]
+}

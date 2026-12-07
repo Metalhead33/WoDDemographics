@@ -18,10 +18,12 @@ DEFINES += QT_DEPRECATED_WARNINGS
 
 INCLUDEPATH += $$PWD/../core
 
+
 SOURCES += \
     TestBusiness.cpp \
     TestDataClasses.cpp \
     TestEconomyAllocator.cpp \
+    TestEconomyGoldens.cpp \
     TestEconomyNeeds.cpp \
     TestEconomyRules.cpp \
     TestGoldens.cpp \

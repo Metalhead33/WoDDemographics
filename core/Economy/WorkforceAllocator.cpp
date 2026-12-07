@@ -1,6 +1,7 @@
 #include "WorkforceAllocator.hpp"
 
 #include <algorithm>
+#include <limits>
 #include <tuple>
 
 #include "../PointerRole.hpp"
@@ -269,14 +270,20 @@ QList<ServiceSlot> WorkforceAllocator::buildSlots(
 {
 	QList<ServiceSlot> serviceSlots;
 
-	// Index need-driven offers by area + need type.
+	// Index need-driven offers by area + need type. Area 0 means global.
 	QMap<int, QMap<int, QList<QSharedPointer<JobOffer>>>> enabled;
+	QMap<int, QList<QSharedPointer<JobOffer>>> globalEnabled;
 	for (const auto& business : businesses) {
 		if (!business) continue;
 		for (const auto& offer : business->getOffers()) {
 			if (!offer || offer->getSource() != OfferSource::NeedDriven) continue;
+			if (!offer->getNeedTypeId()) continue;
 			const int areaId = offer->getAreaId() ? offer->getAreaId() : business->getAreaId();
-			if (!areaId || !offer->getNeedTypeId()) continue;
+			if (!areaId) {
+				if (business->getLocation() == BusinessLocation::Nowhere) continue;
+				globalEnabled[offer->getNeedTypeId()].push_back(offer);
+				continue;
+			}
 			const QSharedPointer<Area> area = areas.value(areaId);
 			if (area && !locationAllows(business->getLocation(), *area)) continue;
 			enabled[areaId][offer->getNeedTypeId()].push_back(offer);
@@ -293,8 +300,9 @@ QList<ServiceSlot> WorkforceAllocator::buildSlots(
 		const qint64 capacity = need->capacityPerWorkerScaled();
 		const qint64 requiredWorkers = ceilDiv(bucket.demand, capacity);
 
-		const QList<QSharedPointer<JobOffer>> offers =
+		QList<QSharedPointer<JobOffer>> offers =
 			enabled.value(bucket.areaId).value(bucket.needTypeId);
+		offers += globalEnabled.value(bucket.needTypeId);
 		bool anyOffer = false;
 		for (const auto& offer : offers) {
 			if (offer->getPartitionValue() == 0 ||
@@ -489,7 +497,13 @@ void WorkforceAllocator::allocateSlots(const QList<ServiceSlot>& serviceSlots,
 			Candidate candidate;
 			candidate.key = it.key();
 			candidate.available = it.value();
-			candidate.score = std::max<qint64>(0, slot.soft.factorFor(it.key()));
+			// Bias is a per-capita multiplier: representation is proportional
+			// to population * bias, not to bias alone.
+			const qint64 factor = std::max<qint64>(0, slot.soft.factorFor(it.key()));
+			const __int128 rawScore = static_cast<__int128>(factor) * candidate.available;
+			candidate.score = rawScore > std::numeric_limits<qint64>::max()
+				? std::numeric_limits<qint64>::max()
+				: static_cast<qint64>(rawScore);
 			candidates.push_back(candidate);
 		}
 

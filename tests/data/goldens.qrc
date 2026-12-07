@@ -3,6 +3,8 @@
         <file>agegroups.json</file>
         <file>areas.json</file>
         <file>countries.json</file>
+        <file>economy_wod.json</file>
+        <file>economy_wod_expected.json</file>
         <file>occupations.json</file>
         <file>pops.json</file>
         <file>races.json</file>

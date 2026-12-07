@@ -437,5 +437,78 @@ TEST_CASE("JobOffer and Business JSON round-trip", "[economy][offers]")
 	REQUIRE(restoredRegistry.toJson() == registry.toJson());
 }
 
+TEST_CASE("Global need-driven offers apply to every area", "[economy][allocator]")
+{
+	auto country = TestWorld::makeCountry(4);
+	auto regionA = TestWorld::makeRegion(5, country);
+	auto regionB = TestWorld::makeRegion(6, country);
+	auto areaA = TestWorld::makeArea(12, regionA);
+	auto areaB = TestWorld::makeArea(13, regionB);
+	QMap<int, QSharedPointer<Area>> areas;
+	areas.insert(12, areaA);
+	areas.insert(13, areaB);
+
+	auto farmer = TestWorld::makeOccupation(3, QStringLiteral("Farmer"));
+	auto food = QSharedPointer<NeedType>(new NeedType(
+		1, QStringLiteral("Food"), PartitionKind::None, farmer, 10.0, 1.0));
+	food->addProviderProfile(ProviderProfile());
+	NeedRegistry needs;
+	needs.addNeed(food);
+
+	// Business area 0 + offer area 0 => global need-driven offer.
+	QList<QSharedPointer<Business>> businesses{makeServiceBusiness(1, 0, 1)};
+
+	const PopGroupKey groupA{12, 6, 3, 2, false};
+	const PopGroupKey groupB{13, 6, 3, 2, false};
+	QList<PopGroup> pool{
+		TestWorld::makePopGroup(12, 6, 3, 2, false, 100),
+		TestWorld::makePopGroup(13, 6, 3, 2, false, 100)
+	};
+
+	EmploymentRuleBook rules;
+	AllocationResult result = WorkforceAllocator::allocate(pool, areas, businesses,
+														   rules, needs);
+
+	REQUIRE(result.needs.size() == 2);
+	REQUIRE(result.serviceSlots.size() == 2);
+	REQUIRE(assignedFor(result, groupA, 3) == 10);
+	REQUIRE(assignedFor(result, groupB, 3) == 10);
+}
+
+TEST_CASE("Bias is applied per capita, not per group", "[economy][allocator]")
+{
+	auto country = TestWorld::makeCountry(4);
+	auto region = TestWorld::makeRegion(5, country);
+	auto area = TestWorld::makeArea(12, region);
+	QMap<int, QSharedPointer<Area>> areas;
+	areas.insert(12, area);
+
+	auto miner = TestWorld::makeOccupation(6, QStringLiteral("Miner"));
+	EmploymentBias bias;
+	bias.race.insert(11, scaleWeight(2.0)); // Dwarves are 2x per capita
+
+	EmploymentRuleBook rules;
+	rules.addRule(QSharedPointer<EmploymentRule>(new EmploymentRule(
+		1, EmploymentScope{ScopeType::Global, 0}, miner,
+		EmploymentConstraint(), bias)));
+
+	QList<QSharedPointer<Business>> businesses{makeFixedBusiness(1, 12, 6, 100)};
+	NeedRegistry needs;
+
+	const PopGroupKey dwarf{12, 11, 13, 2, false};
+	const PopGroupKey human{12, 6, 3, 2, false};
+	QList<PopGroup> pool{
+		TestWorld::makePopGroup(12, 11, 13, 2, false, 100),
+		TestWorld::makePopGroup(12, 6, 3, 2, false, 900)
+	};
+
+	AllocationResult result = WorkforceAllocator::allocate(pool, areas, businesses,
+														   rules, needs);
+
+	// Dwarves are 10% of the population but 18% of the mining slots.
+	REQUIRE(assignedFor(result, dwarf, 6) == 18);
+	REQUIRE(assignedFor(result, human, 6) == 82);
+}
+
 
 

@@ -439,6 +439,12 @@ Phases 1 and 2 are pure data + deterministic helpers and can land without
 touching the GUI. Phase 3 replaces `Business`/`JobDemand`; the GUI does not use
 them today, so the blast radius is limited to the tests.
 
+Phases 1-4 and the realistic golden scenario are implemented. The
+`[economy-golden]` test replays the WoD per-table goldens through the
+allocator and compares the complete `AllocationResult` JSON state
+(`tests/data/economy_wod_expected.json`), in addition to the targeted unit
+tests for rules, partitionality, bias, circularity and determinism.
+
 ## 10. Open decisions (need a call before phase 3/4)
 
 1. **Trade scope**: closed economy per area, or a shared pool per region /

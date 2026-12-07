@@ -87,3 +87,11 @@ The application reads and writes JSON or CBOR documents (`.json` / `.cbor`).
 into `QDemographicsTests` through `tests/data/goldens.qrc` and act as golden
 files: the tests assert that the core model loads them, resolves every foreign
 key and serialises them back to an identical JSON value tree.
+
+The economy module adds `tests/data/economy_wod.json` (scenario: needs, scoped
+rules, businesses) and `tests/data/economy_wod_expected.json` (the canonical
+`AllocationResult` state). The `[economy-golden]` test loads the per-table
+goldens, runs the deterministic allocator, checks population conservation and
+compares the full state to the expected fixture. If the expected file is absent
+it is generated on the first run (or set `QD_WRITE_ECONOMY_GOLDEN=1` to refresh
+it).
