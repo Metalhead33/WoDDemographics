@@ -1,0 +1,16 @@
+{
+    "agegroups": [
+        {
+            "agegrpID": 1,
+            "agegrpName": "Underage"
+        },
+        {
+            "agegrpID": 2,
+            "agegrpName": "Adult"
+        },
+        {
+            "agegrpID": 3,
+            "agegrpName": "Elderly"
+        }
+    ]
+}

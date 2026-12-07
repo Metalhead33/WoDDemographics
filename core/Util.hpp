@@ -3,15 +3,13 @@
 
 #include <QObject>
 #include <QJsonObject>
-#include <QJsonDocument>
 
 namespace Util
 {
+// GUI-free helpers: reflect a QObject's Q_PROPERTY values to/from JSON.
 void loadFromJSON(QObject& obj, const QJsonObject& json);
 void saveToJSON(const QObject& obj, QJsonObject& json);
-void saveJson(const QJsonDocument& json);
-void loadJson(QJsonDocument& json);
-QJsonDocument loadJson(void);
 }
 
 #endif // UTIL_HPP
+

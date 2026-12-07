@@ -1,1 +1,19 @@
+# qmake / Qt Creator local state
 *.user
+*.pro.user
+.qtcreator/
+
+# Shadow build directories and qmake build artifacts
+build/
+build-*/
+*.o
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+.qmake.stash
+
+# Build outputs
+QDemographics
+QDemographicsTests
+libQDemographicsCore.a

@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/goldens">
+        <file>agegroups.json</file>
+        <file>areas.json</file>
+        <file>countries.json</file>
+        <file>occupations.json</file>
+        <file>pops.json</file>
+        <file>races.json</file>
+        <file>regions.json</file>
+        <file>religions.json</file>
+    </qresource>
+</RCC>

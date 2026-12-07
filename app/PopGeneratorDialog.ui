@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Generate pops</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
    <item row="0" column="0">
@@ -21,18 +21,12 @@
      </property>
     </widget>
    </item>
-   <item row="0" column="1">
-    <widget class="QComboBox" name="raceIn"/>
-   </item>
    <item row="1" column="0">
     <widget class="QLabel" name="religionLbl">
      <property name="text">
       <string>Religion</string>
      </property>
     </widget>
-   </item>
-   <item row="1" column="1">
-    <widget class="QComboBox" name="religionIn"/>
    </item>
    <item row="2" column="0">
     <widget class="QLabel" name="areaLbl">
@@ -41,20 +35,10 @@
      </property>
     </widget>
    </item>
-   <item row="2" column="1">
-    <widget class="QComboBox" name="areaIn"/>
-   </item>
    <item row="3" column="0">
     <widget class="QLabel" name="quantityLbl">
      <property name="text">
       <string>Quantity</string>
-     </property>
-    </widget>
-   </item>
-   <item row="3" column="1">
-    <widget class="QSpinBox" name="quantityIn">
-     <property name="maximum">
-      <number>2147483647</number>
      </property>
     </widget>
    </item>
@@ -65,6 +49,22 @@
     <widget class="QPushButton" name="addPops">
      <property name="text">
       <string>Create pops</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="1" colspan="2">
+    <widget class="QComboBox" name="raceIn"/>
+   </item>
+   <item row="1" column="1" colspan="2">
+    <widget class="QComboBox" name="religionIn"/>
+   </item>
+   <item row="2" column="1" colspan="2">
+    <widget class="QComboBox" name="areaIn"/>
+   </item>
+   <item row="3" column="1" colspan="2">
+    <widget class="QSpinBox" name="quantityIn">
+     <property name="maximum">
+      <number>2147483647</number>
      </property>
     </widget>
    </item>

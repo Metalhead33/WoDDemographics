@@ -20,7 +20,7 @@ public:
 	explicit Race(int rowCnt, QObject *parent = nullptr);
 	explicit Race(const QJsonObject& json, QObject *parent = nullptr);
 	Race(const Race& cpy);
-	void operator=(const Race& cpy);
+	Race& operator=(const Race& cpy);
 
 	int getRaceID() const;
 	void setRaceID(int value);
@@ -34,7 +34,7 @@ public:
 	void saveToJson(QJsonObject& json) const;
 	QJsonObject saveToJson(void) const;
 	void loadFromJson(const QJsonObject& json);
-	void operator=(const QJsonObject& json);
+	Race& operator=(const QJsonObject& json);
 
 signals:
 

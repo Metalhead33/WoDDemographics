@@ -1,31 +1,12 @@
-#include "Util.hpp"
-#include <QMetaProperty>
+#include "UtilDialogs.hpp"
 #include <QFileDialog>
 #include <QErrorMessage>
 #include <QCborMap>
-#include <QErrorMessage>
 #include <QCoreApplication>
+#include <QFile>
 
 namespace Util
 {
-
-
-void loadFromJSON(QObject &obj, const QJsonObject& json){
-	auto meta = obj.metaObject();
-	for (int i = meta->propertyOffset(); i < meta->propertyCount(); ++i)
-	{
-		QString tname(meta->property(i).name());
-		if(json.contains(tname)) meta->property(i).write(&obj,json[tname].toVariant());
-	}
-}
-void saveToJSON(const QObject &obj, QJsonObject& json){
-	auto meta = obj.metaObject();
-	for (int i = meta->propertyOffset(); i < meta->propertyCount(); ++i)
-	{
-		QString tname(meta->property(i).name());
-		json[tname] = meta->property(i).read(&obj).toJsonValue();
-	}
-}
 
 void saveJson(const QJsonDocument &json)
 {

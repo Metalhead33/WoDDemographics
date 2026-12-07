@@ -1,6 +1,6 @@
 #include "MainWindow.hpp"
 #include "ui_MainWindow.h"
-#include "Util.hpp"
+#include "UtilDialogs.hpp"
 #include <QFile>
 #include <QFileDialog>
 #include <QDir>

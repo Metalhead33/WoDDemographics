@@ -57,9 +57,10 @@ void Race::loadFromJson(const QJsonObject &json)
 	}
 }
 
-void Race::operator=(const QJsonObject &json)
+Race &Race::operator =(const QJsonObject &json)
 {
 	loadFromJson(json);
+	return *this;
 }
 
 Race::Race(QObject *parent) : QObject(parent)
@@ -89,7 +90,7 @@ Race::Race(const Race &cpy)
 	this->raceName_hun = cpy.raceName_hun;
 }
 
-void Race::operator=(const Race &cpy)
+Race & Race::operator=(const Race &cpy)
 {
 	this->raceID = cpy.raceID;
 	this->raceName = cpy.raceName;
