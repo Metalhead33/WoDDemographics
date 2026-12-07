@@ -1,6 +1,10 @@
 #ifndef JOBDEMAND_HPP
 #define JOBDEMAND_HPP
 
+// LEGACY: superseded by Economy::JobOffer / Economy::WorkforceAllocator in
+// core/Economy. Retained for the old JSON shape and existing callers; new code
+// should use the Economy module.
+
 #include <QObject>
 #include <QFlag>
 #include <QSet>

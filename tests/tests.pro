@@ -21,11 +21,15 @@ INCLUDEPATH += $$PWD/../core
 SOURCES += \
     TestBusiness.cpp \
     TestDataClasses.cpp \
+    TestEconomyAllocator.cpp \
+    TestEconomyNeeds.cpp \
+    TestEconomyRules.cpp \
     TestGoldens.cpp \
     TestTables.cpp \
     TestUtil.cpp
 
 HEADERS += \
+    TestEconomyCommon.hpp \
     TestHelpers.hpp
 
 # Golden data (the WoD demographics JSON documents) embedded into the binary.

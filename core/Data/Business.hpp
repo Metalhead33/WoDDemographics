@@ -1,6 +1,10 @@
 #ifndef BUSINESS_HPP
 #define BUSINESS_HPP
 
+// LEGACY: superseded by Economy::Business / Economy::JobOffer in core/Economy.
+// Retained for the old JSON shape and existing callers; new code should use
+// the Economy module.
+
 #include <QObject>
 #include <QString>
 #include <QMap>

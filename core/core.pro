@@ -29,6 +29,11 @@ SOURCES += \
     Data/Race.cpp \
     Data/Region.cpp \
     Data/Religion.cpp \
+    Economy/EconomyTypes.cpp \
+    Economy/EmploymentRule.cpp \
+    Economy/JobOffer.cpp \
+    Economy/NeedType.cpp \
+    Economy/WorkforceAllocator.cpp \
     Table/AgeGroupTable.cpp \
     Table/AreaTable.cpp \
     Table/CountryTable.cpp \
@@ -51,6 +56,11 @@ HEADERS += \
     Data/Race.hpp \
     Data/Region.hpp \
     Data/Religion.hpp \
+    Economy/EconomyTypes.hpp \
+    Economy/EmploymentRule.hpp \
+    Economy/JobOffer.hpp \
+    Economy/NeedType.hpp \
+    Economy/WorkforceAllocator.hpp \
     PointerRole.hpp \
     Resolver/Resolver.hpp \
     Table/AgeGroupTable.hpp \

@@ -8,7 +8,7 @@ The repository is a qmake `SUBDIRS` project split into three parts:
 
 | Directory | Target | Description |
 |-----------|--------|-------------|
-| `core/`   | `QDemographicsCore` (static library) | Data model (`core/Data`), table models (`core/Table`), resolvers and the GUI-free `Util` helpers. Depends on QtCore only. |
+| `core/`   | `QDemographicsCore` (static library) | Data model (`core/Data`), table models (`core/Table`), the deterministic economy module (`core/Economy`), resolvers and the GUI-free `Util` helpers. Depends on QtCore only. |
 | `app/`    | `QDemographics` (executable) | Qt Widgets GUI: `MainWindow`, `PopGeneratorDialog`, the item delegates and the file-dialog based JSON/CBOR helpers (`UtilDialogs`). |
 | `tests/`  | `QDemographicsTests` (executable) | Catch2 unit-test fixture for the core library. |
 
@@ -46,7 +46,34 @@ This produces:
 ./tests/QDemographicsTests "[data]"
 ./tests/QDemographicsTests "[table]"
 ./tests/QDemographicsTests "[golden]"
+./tests/QDemographicsTests "[economy]"
 ```
+
+## Economy module (`core/Economy`)
+
+The workforce allocation model is a deterministic, integer-arithmetic pipeline:
+
+- `EmploymentRule` / `EmploymentRuleBook` — scoped hard boundaries plus soft
+  bias (global/country/region/area; the most specific scope wins).
+- `NeedType` / `ServiceMatrix` / `NeedRegistry` — demand types and one unified
+  compatibility matrix: weight `0` is hard partitionality, positive weights are
+  soft client preferences, a missing row is "don't care".
+- `JobOffer` / `Business` / `BusinessRegistry` — fixed institutional slots and
+  need-driven service slots.
+- `WorkforceAllocator` — computes needs from the full population, builds slots,
+  applies hard rules and soft bias, and allocates workers with capped
+  largest-remainder integer arithmetic. The `AllocationResult` (needs, slots,
+  assignments, unmet demand, remaining pool, iteration/convergence, seed)
+  serializes to and from JSON.
+
+Circularity is resolved by computing per-capita needs over the whole population:
+assigning a role never changes the demand a person generates. Optional
+occupation-dependent needs use a bounded, deterministic fixed-point loop.
+Immigration/migration hooks are described in `docs/economy-redesign.md` but are
+not enabled in v1.
+
+The legacy global `Business`/`JobDemand` classes in `core/Data` are retained for
+the old JSON shape; new code should use `Economy::Business` / `Economy::JobOffer`.
 
 ## Data files
 
